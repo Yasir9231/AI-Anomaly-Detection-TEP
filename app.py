@@ -28,12 +28,16 @@ fault = np.arange(400, 650)
 temp[fault] += np.linspace(0, 14.0, len(fault)) + np.random.normal(0, 0.5, len(fault))
 cool[fault] -= np.linspace(0, 8.0, len(fault))
 df = pd.DataFrame({
-'Time_Step': t, 'Reactor_Temp': temp, 'Separator_Press': press,
-'Feed_Flow': feed, 'Cooling_Water_Flow': cool, 'Recycle_Flow': rec
-})
-df['Ground_Truth'] = 0 
-df.loc[fault, 'Ground_Truth'] = 1
-  return df  
+  'Time_Step': t, 
+  'Reactor_Temp': temp, 
+  'Separator_Press': press,
+  'Feed_Flow': feed, 
+  'Cooling_Water_Flow': cool, 
+  'Recycle_Flow': rec
+  })
+  df['Ground_Truth'] = 0 
+  df.loc[fault, 'Ground_Truth'] = 1
+return df  
 df = load_data()
 features = ['Reactor_Temp', 'Separator_Press', 'Feed_Flow', 'Cooling_Water_Flow', 'Recycle_Flow']
 X_scaled = StandardScaler().fit_transform(df[features])
