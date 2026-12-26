@@ -33,7 +33,7 @@ df = pd.DataFrame({
 })
 df['Ground_Truth'] = 0 
 df.loc[fault, 'Ground_Truth'] = 1
-return df
+return df  
 df = load_data()
 features = ['Reactor_Temp', 'Separator_Press', 'Feed_Flow', 'Cooling_Water_Flow', 'Recycle_Flow']
 X_scaled = StandardScaler().fit_transform(df[features])
