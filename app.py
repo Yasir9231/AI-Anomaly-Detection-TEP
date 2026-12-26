@@ -35,8 +35,8 @@ df = pd.DataFrame({
   'Cooling_Water_Flow': cool, 
   'Recycle_Flow': rec
   })
-  df['Ground_Truth'] = 0 
-  df.loc[fault, 'Ground_Truth'] = 1
+df['Ground_Truth'] = 0 
+df.loc[fault, 'Ground_Truth'] = 1
 return df  
 df = load_data()
 features = ['Reactor_Temp', 'Separator_Press', 'Feed_Flow', 'Cooling_Water_Flow', 'Recycle_Flow']
