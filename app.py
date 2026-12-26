@@ -15,8 +15,8 @@ contamination = st.sidebar.slider("Isolation Forest Contamination", 0.05, 0.30, 
 n_components = st.sidebar.slider("PCA Latent Components", 1, 4, 2)
 # Load Process Sensor Data
 @st.cache_data
-def load_data():
-np.random.seed(42)  
+def load_data(): 
+  np.random.seed(42)  
 n = 1200 t = np.arange(n)
 temp = 120.0 + np.random.normal(0, 0.8, n)
 press = 2.8 + np.random.normal(0, 0.03, n)
