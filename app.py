@@ -16,28 +16,28 @@ n_components = st.sidebar.slider("PCA Latent Components", 1, 4, 2)
 # Load Process Sensor Data
 @st.cache_data
 def load_data(): 
-  np.random.seed(42)  
-  n = 1200 
-  t = np.arange(n)
-temp = 120.0 + np.random.normal(0, 0.8, n)
-press = 2.8 + np.random.normal(0, 0.03, n)
-feed = 45.0 + np.random.normal(0, 0.5, n)
-cool = 60.0 + np.random.normal(0, 0.6, n)
-rec = 25.0 + np.random.normal(0, 0.4, n)
-fault = np.arange(400, 650)
-temp[fault] += np.linspace(0, 14.0, len(fault)) + np.random.normal(0, 0.5, len(fault))
-cool[fault] -= np.linspace(0, 8.0, len(fault))
-df = pd.DataFrame({
-  'Time_Step': t, 
-  'Reactor_Temp': temp, 
-  'Separator_Press': press,
-  'Feed_Flow': feed, 
-  'Cooling_Water_Flow': cool, 
-  'Recycle_Flow': rec
-  })
-df['Ground_Truth'] = 0 
-df.loc[fault, 'Ground_Truth'] = 1
-return df  
+    np.random.seed(42)  
+    n = 1200 
+    t = np.arange(n)
+    temp = 120.0 + np.random.normal(0, 0.8, n)
+    press = 2.8 + np.random.normal(0, 0.03, n)
+    feed = 45.0 + np.random.normal(0, 0.5, n)
+    cool = 60.0 + np.random.normal(0, 0.6, n)
+    rec = 25.0 + np.random.normal(0, 0.4, n)
+    fault = np.arange(400, 650)
+    temp[fault] += np.linspace(0, 14.0, len(fault)) + np.random.normal(0, 0.5, len(fault))
+    cool[fault] -= np.linspace(0, 8.0, len(fault))
+    df = pd.DataFrame({
+      'Time_Step': t, 
+      'Reactor_Temp': temp, 
+      'Separator_Press': press,
+      'Feed_Flow': feed, 
+      'Cooling_Water_Flow': cool, 
+      'Recycle_Flow': rec
+    })
+    df['Ground_Truth'] = 0 
+    df.loc[fault, 'Ground_Truth'] = 1
+    return df  
 df = load_data()
 features = ['Reactor_Temp', 'Separator_Press', 'Feed_Flow', 'Cooling_Water_Flow', 'Recycle_Flow']
 X_scaled = StandardScaler().fit_transform(df[features])
